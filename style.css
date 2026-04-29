@@ -1,7 +1,7 @@
 body {
   font-family: Arial, sans-serif;
   margin: 20px;
-  background-color: #f4f6f8;
+  background-color: gray;
 }
 
 #app {
@@ -21,7 +21,7 @@ h2 {
 }
 
 .error-card {
-  background: white;
+  background: lightgray;
   padding: 12px;
   margin: 10px 0;
   border-radius: 8px;

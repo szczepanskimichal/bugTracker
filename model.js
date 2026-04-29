@@ -1,6 +1,16 @@
 const model = {
   app: {
     page: "overview",
+    searchText: "",
+    statusFilter: "all",
+    addErrorForm: {
+      title: "",
+      description: "",
+      severity: "",
+      priority: "",
+      personId: "",
+    },
+    addErrorFormError: "",
   },
 
   data: {
@@ -15,16 +25,22 @@ const model = {
         title: "Login bug",
         description: "Error når du sender inn pålogging skjema",
         severity: "high",
+        priority: "high",
         status: "open",
         personId: 1,
+        createdAt: "2024-06-01T12:00:00Z",
+        updatedAt: "2024-06-01T12:00:00Z",
       },
       {
         id: 2,
         title: "Layout på mobilen",
         description: "Layout funker ikke på mobilen",
         severity: "low",
+        priority: "medium",
         status: "closed",
         personId: 2,
+        createdAt: "2024-06-01T12:00:00Z",
+        updatedAt: "2024-06-01T12:00:00Z",
       },
     ],
   },
