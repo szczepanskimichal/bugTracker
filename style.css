@@ -44,6 +44,17 @@ h2 {
   font-weight: bold;
 }
 
+.priority-low {
+  color: #2a9d8f;
+}
+.priority-medium {
+  color: #e76f51;
+}
+.priority-high {
+  color: #d62828;
+  font-weight: bold;
+}
+
 .filter-group {
   display: flex;
   gap: 8px;
@@ -135,4 +146,9 @@ select {
   border-radius: 4px;
   cursor: pointer;
   align-self: flex-start;
+}
+.form-error {
+  margin: 0;
+  color: #d62828;
+  font-weight: bold;
 }

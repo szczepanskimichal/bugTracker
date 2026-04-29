@@ -7,24 +7,26 @@ function updateView() {
 }
 
 function overViewHtml() {
+  const errors = getOverviewErrors();
   let html = /*HTML*/ `
     <h2>Oversikt</h2>
     <div class="filter-group">
-      <button>Alle</button>
-      <button>Open</button>
-      <button>Closed</button>
+      <button onclick="setStatusFilter('all')">Alle</button>
+      <button onclick="setStatusFilter('open')">Open</button>
+      <button onclick="setStatusFilter('closed')">Closed</button>
     </div>
+    <p>Aktivt filter: <b>${getStatusFilterLabel(model.app.statusFilter)}</b></p>
   `;
 
-  for (let error of model.data.errors) {
-    const person = model.data.persons.find((p) => p.id == error.personId);
+  for (let error of errors) {
+    const personName = getPersonName(error.personId);
     html += /*HTML*/ `
         <div class="error-card">
           <h3>${error.title}</h3>
           <p>Description: ${error.description}</p>
           <p>
             Assigned: 
-            <b>${person ? person.name : "Ikke satt"}</b>
+            <b>${personName ? personName : "Ikke satt"}</b>
           </p>
           <p class="severity-${error.severity}">
             Severity: ${error.severity}
@@ -32,8 +34,8 @@ function overViewHtml() {
           <p>
             Status: ${error.status}
           </p>
-          <button onclick="deleteError()">Slett</button>
-          <button onclick="toggleStatus()">
+          <button onclick="deleteError(${error.id})" ${error.status !== "closed" ? "disabled" : ""}>Slett</button>
+          <button onclick="toggleStatus(${error.id})">
            ${error.status === "open" ? "Merk som closed" : "Merk som open"}
         </button>
         </div>
