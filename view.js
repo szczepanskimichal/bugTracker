@@ -81,24 +81,33 @@ function searchErrorsHtml() {
 }
 
 function addErrorsHtml() {
+  const form = model.app.addErrorForm;
   return /*HTML*/ `
     <h2>Legg til en feil</h2>
     <div class="add-error-form">
-      <input type="text" placeholder="Tittel"/>
-      <textarea style="resize:none" placeholder="Beskriv feilen"></textarea>
+    ${model.app.addErrorFormError ? `<p class="form-error">${model.app.addErrorFormError}</p>` : "" }
+      <input type="text" placeholder="Tittel" value="${form.title}" oninput="updateAddErrorField('title', this.value)"/>
+      <textarea style="resize:none" placeholder="Beskriv feilen" oninput="updateAddErrorField('description', this.value)">${form.description}</textarea>
       <label>Alvorlighetsgrad:</label>
-      <select>
-        <option value="">-- Velg --</option>
-        <option value="low">Low</option>
-        <option value="medium">Medium</option>
-        <option value="high">High</option>
+      <select onchange="updateAddErrorField('severity', this.value)">
+        <option value="" ${isSelected(form.severity, "")}>-- Velg --</option>
+        <option value="low" ${isSelected(form.severity, "low")}>Low</option>
+        <option value="medium" ${isSelected(form.severity, "medium")}>Medium</option>
+        <option value="high" ${isSelected(form.severity, "high")}>High</option>
+      </select>
+      <label>Prioritet:</label>
+      <select onchange="updateAddErrorField('priority', this.value)">
+        <option value="" ${isSelected(form.priority, "")}>-- Velg --</option>
+        <option value="low" ${isSelected(form.priority, "low")}>Low</option>
+        <option value="medium" ${isSelected(form.priority, "medium")}>Medium</option>
+        <option value="high" ${isSelected(form.priority, "high")}>High</option>
       </select>
       <label>Ansvarlig:</label>
-      <select>
-        <option value="">-- Ikke satt --</option>
-        ${model.data.persons.map((p) => `<option value="${p.id}">${p.name}</option>`).join("")}
+      <select onchange="updateAddErrorField('personId', this.value)">
+        <option value="" ${isSelected(form.personId, "")}>-- Ikke satt --</option>
+        ${model.data.persons.map((p) => `<option value="${p.id}" ${isSelected(form.personId, String(p.id))}>${p.name}</option>`).join("")}
       </select>
-      <button>Lagre</button>
+      <button onclick="saveError()">Lagre</button>
     </div>
   `;
 }
