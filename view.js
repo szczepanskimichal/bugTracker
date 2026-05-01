@@ -15,7 +15,12 @@ function overViewHtml() {
       <button onclick="setStatusFilter('open')">Open</button>
       <button onclick="setStatusFilter('closed')">Closed</button>
     </div>
+    <div class="filter-group">
+       <button onclick="setDateSort('updatedAt')">Sort by Updated At</button>
+        <button onclick="setDateSort('createdAt')">Sort by Created At</button>
+    </div>
     <p>Aktivt filter: <b>${getStatusFilterLabel(model.app.statusFilter)}</b></p>
+    <p>Sortering: <b>${model.app.dateSort === "updatedAt" ? "Sist oppdatert" : "Nyest opprettet"}</b></p>
   `;
 
   for (let error of errors) {
@@ -31,6 +36,8 @@ function overViewHtml() {
           <p class="severity-${error.severity}">
             Severity: ${error.severity}
           </p>
+          <p>Created: ${formatDateTime(error.createdAt)}</p>
+          <p>Updated: ${formatDateTime(error.updatedAt)}</p>
           <p>
             Status: ${error.status}
           </p>
@@ -38,6 +45,7 @@ function overViewHtml() {
           <button onclick="toggleStatus(${error.id})">
            ${error.status === "open" ? "Merk som closed" : "Merk som open"}
         </button>
+       
         </div>
       `;
   }
@@ -70,6 +78,7 @@ function renderPage() {
 }
 
 function searchErrorsHtml() {
+  const errors = getSearchResults();
   let html = /*HTML*/ `
     <h2>Søk</h2>
     <input
@@ -78,20 +87,21 @@ function searchErrorsHtml() {
       onChange="updateSearchText(this.value)"
     />
   `;
-  for (let i = 0; i < model.data.errors.length; i++) {
+  for (let i = 0; i < errors.length; i++) {
+    const error = errors[i];
     html += /*HTML*/ `
       <div class="error-card">
-        <h3>${model.title}</h3>
-        <p>Description: ${model.description}</p>
+        <h3>${error.title}</h3>
+        <p>Description: ${error.description}</p>
         <p>
           Assigned: 
-          <b>${getPersonName(model.personId)}</b>
+          <b>${getPersonName(error.personId)}</b>
         </p>
-        <p class="severity-${model.severity}">
-          Severity: ${model.severity}
+        <p class="severity-${error.severity}">
+          Severity: ${error.severity}
         </p>
         <p>
-          Status: ${model.status}
+          Status: ${error.status}
         </p>
       </div>
     `;
@@ -130,5 +140,11 @@ function addErrorsHtml() {
     </div>
   `;
 }
+function formatDateTime(value) {
+  if (!value) {
+    return "Ikke tilgjengelig";
+  }
 
+  return new Date(value).toLocaleString("nb-NO");
+}
 updateView();

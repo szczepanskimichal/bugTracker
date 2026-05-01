@@ -10,6 +10,10 @@ function updateSearchText(value) {
   model.app.searchText = value;
   updateView();
 }
+function setDateSort(dateSort) {
+  model.app.dateSort = dateSort;
+  updateView();
+}
 function updateAddErrorField(field, value) {
   model.app.addErrorForm[field] = value;
   model.app.addErrorFormError = "";  
@@ -36,7 +40,6 @@ function toggleStatus(errorId) {
   error.updatedAt = new Date().toISOString();
   updateView();
 }
-
 function saveError() {
   const form = model.app.addErrorForm;
   const title = form.title.trim();
@@ -96,11 +99,42 @@ function deleteError(errorId) {
   model.data.errors = newErrors;
   updateView();
 }
+function getSearchResults() {
+  const searchText = model.app.searchText.trim().toLowerCase();
+  const errors = [];
+
+  if (searchText === "") {
+    return sortErrorsByDate(model.data.errors);
+  }
+  for (let i = 0; i < model.data.errors.length; i++) {
+    const error = model.data.errors[i];
+
+    if (matchesSearch(error, searchText)) {
+      errors.push(error);
+    }
+  }
+
+  return sortErrorsByDate(errors);
+}
+
+function matchesSearch(error, searchText) {
+  const title = error.title.toLowerCase();
+  const description = error.description.toLowerCase();
+
+  if (title.includes(searchText)) {
+    return true;
+  }
+  if (description.includes(searchText)) {
+    return true;
+  }
+
+  return false;
+}
 function getOverviewErrors() {
   const filter = model.app.statusFilter;
   const errors = []
   if (filter === "all") {
-    return model.data.errors;
+    return sortErrorsByDate(model.data.errors);
   } else {
     for (let i = 0; i < model.data.errors.length; i++) {
       const error = model.data.errors[i];
@@ -108,10 +142,28 @@ function getOverviewErrors() {
         errors.push(error);
       }
     }
-    return errors;
+    return sortErrorsByDate(errors);
   }
 }
+function sortErrorsByDate(errors) {
+  const sortedErrors = [];
+  
+  for (let i = 0; i < errors.length; i++) {
+    sortedErrors.push(errors[i]);
+  }
 
+  if (model.app.dateSort === "createdAt") {
+    sortedErrors.sort(function (firstError, secondError) {
+      return new Date(firstError.createdAt) - new Date(secondError.createdAt);
+    });
+  } else {
+    sortedErrors.sort(function (firstError, secondError) {
+      return new Date(secondError.updatedAt) - new Date(firstError.updatedAt);
+    });
+  }
+
+  return sortedErrors;
+}
 function getStatusFilterLabel(filter) {
   if (filter === 'open') {
     return 'Open';

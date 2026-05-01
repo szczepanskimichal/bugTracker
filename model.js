@@ -3,6 +3,7 @@ const model = {
     page: "overview",
     searchText: "",
     statusFilter: "all",
+    dateSort:"updatedAt",
     addErrorForm: {
       title: "",
       description: "",
