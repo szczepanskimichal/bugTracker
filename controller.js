@@ -6,6 +6,10 @@ function setStatusFilter(filter) {
   model.app.statusFilter = filter;
   updateView()
 }
+function updateSearchText(value) {
+  model.app.searchText = value;
+  updateView();
+}
 function updateAddErrorField(field, value) {
   model.app.addErrorForm[field] = value;
   model.app.addErrorFormError = "";  
@@ -19,6 +23,20 @@ function getPersonName(personId){
   }
   return "Ikke satt"
 }
+function toggleStatus(errorId) {
+  const error = getErrorById(errorId);
+  if (error === null) {
+    return;
+  }
+  if(error.status === "open") {
+    error.status = "closed";
+  } else {
+    error.status = "open";
+  }
+  error.updatedAt = new Date().toISOString();
+  updateView();
+}
+
 function saveError() {
   const form = model.app.addErrorForm;
   const title = form.title.trim();

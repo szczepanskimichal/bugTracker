@@ -72,11 +72,30 @@ function renderPage() {
 function searchErrorsHtml() {
   let html = /*HTML*/ `
     <h2>Søk</h2>
-    <input 
-      type="text" 
-      placeholder="Søk etter feil..." 
+    <input
+      type="text"
+      placeholder="Søk etter feil..."
+      onChange="updateSearchText(this.value)"
     />
   `;
+  for (let i = 0; i < model.data.errors.length; i++) {
+    html += /*HTML*/ `
+      <div class="error-card">
+        <h3>${model.title}</h3>
+        <p>Description: ${model.description}</p>
+        <p>
+          Assigned: 
+          <b>${getPersonName(model.personId)}</b>
+        </p>
+        <p class="severity-${model.severity}">
+          Severity: ${model.severity}
+        </p>
+        <p>
+          Status: ${model.status}
+        </p>
+      </div>
+    `;
+  }
   return html;
 }
 
